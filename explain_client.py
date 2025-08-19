@@ -21,11 +21,11 @@ async def explain_mcp_client():
     print("\n📋 STEP 1: Prepare to connect to server")
     print("   The client needs to know:")
     print("   - What command to run (python3)")
-    print("   - What script to run (../server/simple_server.py)")
+    print("   - What script to run (./server/simple_server.py)")
     
     server_params = StdioServerParameters(
         command=sys.executable,  # This is python3
-        args=["../server/simple_server.py"]  # This is the server script
+        args=["./server/simple_server.py"]  # This is the server script
     )
     print("   ✅ Connection parameters ready")
     
@@ -33,7 +33,7 @@ async def explain_mcp_client():
     # STEP 2: Start the server process
     print("\n🚀 STEP 2: Start the server process")
     print("   The client starts the server like running:")
-    print("   $ python3 ../server/simple_server.py")
+    print("   $ python3 ./server/simple_server.py")
     print("   Then connects to its input/output streams")
     
     stdio_transport = mcp.stdio_client(server_params)
